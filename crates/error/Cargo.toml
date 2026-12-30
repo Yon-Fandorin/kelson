@@ -1,0 +1,62 @@
+[package]
+name = "kelson-error"
+description = "Errors with stable codes, translated messages and HTTP Problem Details."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["error", "axum", "i18n", "problem-details"]
+categories = ["rust-patterns", "web-programming"]
+
+[features]
+default = ["derive"]
+# `#[derive(Error)]` and `#[register_error]`.
+derive = ["dep:kelson-macros"]
+# `IntoResponse` for `Error` and request extractors with matching error bodies.
+axum = ["dep:axum", "axum/json", "axum/query", "dep:serde_path_to_error", "dep:tokio"]
+# OpenAPI schemas for Problem Details.
+utoipa = ["dep:utoipa"]
+# Classifies `sqlx::Error`.
+sqlx = ["dep:sqlx"]
+# Turns `validator::ValidationErrors` into field violations.
+validator = ["dep:validator"]
+# `assert_catalog!`, `assert_unique_codes!`, `assert_code!` and, with `axum`, `assert_problem`.
+testkit = []
+
+[dependencies]
+axum = { workspace = true, optional = true }
+inventory.workspace = true
+kelson-i18n.workspace = true
+kelson-macros = { workspace = true, optional = true }
+serde.workspace = true
+serde_json.workspace = true
+serde_path_to_error = { workspace = true, optional = true }
+sqlx = { workspace = true, optional = true }
+tokio = { workspace = true, optional = true, features = ["rt"] }
+tracing.workspace = true
+utoipa = { workspace = true, optional = true }
+validator = { workspace = true, optional = true }
+
+[dev-dependencies]
+kelson-i18n = { workspace = true, features = ["texts"] }
+thiserror.workspace = true
+tokio = { workspace = true, features = ["macros", "rt"] }
+tower = { workspace = true, features = ["util"] }
+validator = { workspace = true, features = ["derive"] }
+
+[[example]]
+name = "orders"
+required-features = ["axum", "derive"]
+
+# The feature is serde_json's own, so that no other test builds with it.
+[[test]]
+name = "arbitrary_precision"
+required-features = ["serde_json/arbitrary_precision"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[lints]
+workspace = true

@@ -1,0 +1,28 @@
+[package]
+name = "kelson-auth"
+description = "Check loopback requests, browser origins and Unix socket peer credentials."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["auth", "loopback", "origin", "peercred", "security"]
+categories = ["authentication", "network-programming"]
+
+[dependencies]
+http.workspace = true
+subtle.workspace = true
+
+[target.'cfg(any(target_os = "linux", target_os = "macos"))'.dependencies]
+rustix = { workspace = true, features = ["process"] }
+tokio = { workspace = true, features = ["net"] }
+
+[target.'cfg(any(target_os = "linux", target_os = "macos"))'.dev-dependencies]
+tempfile.workspace = true
+tokio = { workspace = true, features = ["macros", "rt", "time"] }
+
+[package.metadata.docs.rs]
+all-features = true
+
+[lints]
+workspace = true

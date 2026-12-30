@@ -6,6 +6,7 @@ Rust libraries for building services. Each crate works on its own.
 
 | Crate | Use it for |
 | --- | --- |
+| [`kelson-auth`](crates/auth) | Checking local callers and browser origins |
 
 ## License
 

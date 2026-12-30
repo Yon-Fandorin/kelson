@@ -58,15 +58,22 @@ local spelling = new Step {
 }
 
 local commitChecks = new Mapping<String, Step> {
+    ["cargo-fmt"] = format
+    ["cargo-clippy"] = lint
     ["taplo"] = toml
     ["typos"] = spelling
 }
 
 local allChecks = new Mapping<String, Step> {
+    ["cargo-fmt"] = format
+    ["cargo-clippy"] = lint
     ["taplo"] = toml
     ["typos"] = spelling
+    ["cargo-test"] = test
     ["http-client-features"] = httpClientFeatures
     ["websocket-features"] = websocketFeatures
+    ["cargo-doc"] = docs
+    ["cargo-deny"] = deny
 }
 
 hooks {

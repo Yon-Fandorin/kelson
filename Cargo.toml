@@ -1,5 +1,5 @@
 [workspace]
-members = []
+members = ["crates/auth"]
 resolver = "3"
 
 [workspace.package]
@@ -54,6 +54,11 @@ private_intra_doc_links = "deny"
 missing_crate_level_docs = "warn"
 
 [workspace.dependencies]
+http = "1.6.0"
+rustix = "1.1.7"
+subtle = { version = "2.6.1", default-features = false }
+tempfile = "3.27.0"
+tokio = { version = "1.55.1", default-features = false }
 
 # Development and test builds use incremental compilation without debug info.
 # Use `--profile debugging` when a failure needs a debugger.

@@ -12,6 +12,7 @@ members = [
   "crates/jsonrpc",
   "crates/lifecycle",
   "crates/macros",
+  "crates/message",
   "crates/secret",
   "crates/telemetry",
   "crates/time",
@@ -75,11 +76,13 @@ async-trait = "0.1.95"
 axum = { version = "0.8.9", default-features = false }
 backon = { version = "1.7.1", default-features = false, features = ["std"] }
 base64 = "0.23.1"
+crc = "3.4.0"
 exacl = "0.13.0"
 figment = { version = "0.11.0", default-features = false }
 fluent-bundle = "0.16.0"
 fluent-syntax = "0.12.0"
 form_urlencoded = "1.2.3"
+fs2 = "0.4.3"
 futures-util = "0.3.34"
 getrandom = "0.4.4"
 h2 = "0.4.21"
@@ -90,6 +93,7 @@ httpdate = "1.0.4"
 hyper = { version = "1.13.1", default-features = false }
 hyper-util = { version = "0.1.23", default-features = false }
 inventory = "0.3.29"
+iri-string = { version = "0.7.17", default-features = false }
 jsonschema = { version = "0.68.0", default-features = false }
 kelson-auth = { path = "crates/auth", version = "0.1.0" }
 kelson-error = { path = "crates/error", version = "=0.1.0" }
@@ -135,6 +139,7 @@ process-wrap = { version = "11.1.0", default-features = false }
 prost = "0.14.6"
 quote = "1.0.47"
 reqwest = { version = "0.13.6", default-features = false }
+rusqlite = { version = "0.43.0", default-features = false, features = ["bundled", "cache"] }
 rustix = "1.1.7"
 rustls = { version = "0.23.49", default-features = false }
 rustls-platform-verifier = "0.7.1"
@@ -169,6 +174,7 @@ tracing-opentelemetry = { version = "0.34.0", default-features = false }
 tracing-subscriber = { version = "0.3.24", default-features = false }
 unic-langid = "0.9.6"
 utoipa = "6.0.0"
+uuid = "1.30.0"
 validator = { version = "0.21.0", default-features = false }
 wasm-bindgen-futures = "0.4.81"
 wasm-bindgen-test = "0.3.81"

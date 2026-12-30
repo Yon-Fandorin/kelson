@@ -1,0 +1,52 @@
+[package]
+name = "kelson-message"
+description = "Typed commands, events and requests with in-memory, SQLite and PostgreSQL queues."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["queue", "jobs", "events", "tokio", "worker"]
+categories = ["asynchronous", "concurrency"]
+
+[features]
+postgres = ["dep:sqlx", "dep:crc", "kelson-error/sqlx"]
+sqlite = ["dep:crc", "dep:kelson-fs", "dep:rusqlite", "dep:fs2"]
+# `testkit::handler_fn` turns a closure into a handler for tests.
+testkit = []
+
+[dependencies]
+crc = { workspace = true, optional = true }
+fs2 = { workspace = true, optional = true }
+futures-util.workspace = true
+getrandom.workspace = true
+iri-string.workspace = true
+kelson-error.workspace = true
+kelson-fs = { workspace = true, optional = true }
+kelson-lifecycle.workspace = true
+kelson-macros.workspace = true
+kelson-time.workspace = true
+rusqlite = { workspace = true, optional = true, features = ["serialize", "uuid"] }
+serde.workspace = true
+serde_json.workspace = true
+sqlx = { workspace = true, optional = true, features = ["runtime-tokio", "postgres", "uuid"] }
+tokio = { workspace = true, features = ["macros", "rt", "sync", "time"] }
+tokio-util = { workspace = true, features = ["rt"] }
+tracing.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
+tracing-subscriber = { workspace = true, features = ["registry"] }
+
+[[test]]
+name = "testkit"
+required-features = ["testkit"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[lints]
+workspace = true

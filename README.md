@@ -9,6 +9,7 @@ Rust libraries for building services. Each crate works on its own.
 | [`kelson-http`](crates/http) | Serving axum routes |
 | [`kelson-http-client`](crates/http-client) | Calling HTTP APIs with token renewal, retries and rate limits |
 | [`kelson-error`](crates/error) | Errors with stable codes |
+| [`kelson-message`](crates/message) | Background jobs and events |
 | [`kelson-config`](crates/config) | Settings |
 | [`kelson-secret`](crates/secret) | Nonempty strings that hide their contents in `Debug` output |
 | [`kelson-telemetry`](crates/telemetry) | Logs, traces and metrics |

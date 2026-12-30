@@ -1,0 +1,17 @@
+# Rust workspace build output
+/target/
+
+# Editor artifacts
+*.swp
+nvim.log
+
+# Secrets and local environment
+.env
+.env.*
+
+# macOS Finder metadata
+.DS_Store
+
+# Core dumps
+/core
+/core.*

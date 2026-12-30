@@ -1,0 +1,20 @@
+# Several options below are nightly-only, so format with the pinned nightly rustfmt:
+# `cargo +nightly-2026-11-19 fmt`. Stable rustfmt ignores those options and produces a
+# different layout.
+edition = "2024"
+max_width = 100
+tab_spaces = 4
+newline_style = "Unix"
+use_field_init_shorthand = true
+match_block_trailing_comma = true
+format_strings = false
+
+# Nightly-only structure and documentation formatting.
+unstable_features = true
+imports_granularity = "Crate"
+group_imports = "StdExternalCrate"
+reorder_imports = true
+reorder_modules = true
+wrap_comments = true
+comment_width = 100
+trailing_comma = "Vertical"

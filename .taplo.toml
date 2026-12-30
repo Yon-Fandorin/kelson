@@ -1,0 +1,13 @@
+include = ["**/*.toml", "**/*.toml.liquid"]
+exclude = ["target/**"]
+
+[formatting]
+column_width = 100
+array_trailing_comma = true
+reorder_keys = false
+
+# Keep dependency tables sorted so additions land in a predictable place.
+[[rule]]
+include = ["**/Cargo.toml", "**/Cargo.toml.liquid"]
+keys = ["dependencies", "dev-dependencies", "build-dependencies", "workspace.dependencies"]
+formatting = { reorder_keys = true }

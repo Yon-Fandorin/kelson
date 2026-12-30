@@ -1,0 +1,86 @@
+amends "package://github.com/jdx/hk/releases/download/v1.52.0/hk@1.52.0#/Config.pkl"
+
+min_hk_version = "1.52.0"
+
+// Local hooks run the repository checks.
+// rustfmt.toml uses nightly-only options, so formatting runs on the pinned nightly.
+local format = new Step {
+    glob = List("**/*.rs", "rustfmt.toml")
+    check = "cargo +nightly-2026-11-19 fmt --all --check"
+    fix = "cargo +nightly-2026-11-19 fmt --all"
+}
+
+local lint = new Step {
+    glob = List("**/*.rs", "**/Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "clippy.toml")
+    check = "cargo clippy --workspace --all-targets --locked --quiet -- -D warnings && cargo clippy --workspace --all-targets --all-features --locked --quiet -- -D warnings"
+}
+
+local test = new Step {
+    glob = List("**/*.rs", "**/*.ftl", "**/Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "crates/*/README.md")
+    check = "cargo test --workspace --all-features --locked --quiet"
+}
+
+// Test the default HTTP version in isolation from other workspace dependencies.
+local httpClientFeatures = new Step {
+    glob = List("crates/http-client/**", "Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "hk.pkl")
+    check = ""
+}
+
+// Check browser sockets with and without JSON and build their docs as on docs.rs.
+// Run the secure URL refusal test without another package enabling TLS. Lint the library with each
+// TLS feature without the test dependencies, which bring a crypto provider, and test `rustls`
+// without `tls`.
+local websocketFeatures = new Step {
+    glob = List("crates/websocket/**", "Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "hk.pkl")
+    check = ""
+}
+
+local docs = new Step {
+    glob = List("**/*.rs", "**/*.md", "**/Cargo.toml", "Cargo.lock", "rust-toolchain.toml")
+    check = "RUSTDOCFLAGS='-D warnings' cargo doc --workspace --no-deps --locked --quiet && RUSTDOCFLAGS='-D warnings' cargo doc --workspace --no-deps --all-features --locked --quiet"
+}
+
+// Run advisories separately because updating the RustSec database needs network access.
+local deny = new Step {
+    glob = List("**/Cargo.toml", "Cargo.lock", "deny.toml", "rust-toolchain.toml")
+    check = "cargo deny --frozen check --hide-inclusion-graph licenses bans sources"
+}
+
+local toml = new Step {
+    glob = List("**/*.toml", "**/*.toml.liquid")
+    check = "taplo format --check {{files}}"
+    fix = "taplo format {{files}}"
+}
+
+local spelling = new Step {
+    glob = List("**/*")
+    check = "typos {{files}}"
+}
+
+local commitChecks = new Mapping<String, Step> {
+    ["taplo"] = toml
+    ["typos"] = spelling
+}
+
+local allChecks = new Mapping<String, Step> {
+    ["taplo"] = toml
+    ["typos"] = spelling
+    ["http-client-features"] = httpClientFeatures
+    ["websocket-features"] = websocketFeatures
+}
+
+hooks {
+    ["pre-commit"] {
+        steps = commitChecks
+    }
+    ["pre-push"] {
+        steps = allChecks
+    }
+    ["check"] {
+        steps = allChecks
+    }
+    ["fix"] {
+        fix = true
+        steps = commitChecks
+    }
+}

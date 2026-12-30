@@ -25,6 +25,9 @@ toml.workspace = true
 [dev-dependencies]
 # The tests compare compiled messages with the output of `fluent-bundle`.
 fluent-bundle.workspace = true
+# Reads what the tests compile. It has a path and no version, so publishing leaves it out: it
+# depends on this crate.
+kelson-i18n = { path = "../i18n" }
 tempfile.workspace = true
 unic-langid.workspace = true
 

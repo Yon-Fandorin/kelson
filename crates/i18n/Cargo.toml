@@ -1,0 +1,33 @@
+[package]
+name = "kelson-i18n"
+description = "Choose one of an application's languages and translate its texts."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["accept-language", "fluent", "i18n", "localization", "translation"]
+categories = ["internationalization", "localization"]
+
+[features]
+default = ["texts"]
+# `Language` and `RequestLanguage` as extractors of axum handlers.
+axum = ["dep:axum", "dep:tracing"]
+# `texts!`, `t!`, `t_parts!` and the code that reads what they compile. Choosing a language needs
+# none of them.
+texts = ["dep:kelson-macros"]
+
+[dependencies]
+axum = { workspace = true, optional = true }
+kelson-macros = { workspace = true, optional = true, features = ["i18n"] }
+tracing = { workspace = true, optional = true }
+
+[target.'cfg(windows)'.dependencies]
+sys-locale.workspace = true
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[lints]
+workspace = true

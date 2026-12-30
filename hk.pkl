@@ -29,7 +29,7 @@ local httpFeatures = new Step {
 // Test the default HTTP version in isolation from other workspace dependencies.
 local httpClientFeatures = new Step {
     glob = List("crates/http-client/**", "Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "hk.pkl")
-    check = ""
+    check = "for features in '' rustls default http2; do cargo clippy -p kelson-http-client --lib --no-default-features --features \"$features\" --locked --quiet -- -D warnings && cargo clippy -p kelson-http-client --all-targets --no-default-features --features \"$features\" --locked --quiet -- -D warnings && cargo test -p kelson-http-client --no-default-features --features \"$features\" --locked --quiet || exit 1; done"
 }
 
 // Check browser sockets with and without JSON and build their docs as on docs.rs.

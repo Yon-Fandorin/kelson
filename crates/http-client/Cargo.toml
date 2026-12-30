@@ -1,0 +1,70 @@
+[package]
+name = "kelson-http-client"
+description = "A Tokio HTTP client with token renewal, OAuth 2.0, retries, rate limits and server-sent events."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["client", "http", "oauth2", "reqwest", "token"]
+categories = ["authentication", "web-programming::http-client"]
+
+[features]
+default = ["tls"]
+# HTTP/2 support for reqwest clients.
+http2 = ["reqwest/http2"]
+# HTTPS with TLS settings of the application, without a crypto provider.
+rustls = ["dep:rustls", "reqwest/rustls-no-provider"]
+# HTTPS with aws-lc-rs and the certificates of the operating system.
+tls = ["rustls", "reqwest/rustls"]
+
+[dependencies]
+backon.workspace = true
+base64.workspace = true
+form_urlencoded.workspace = true
+getrandom.workspace = true
+http.workspace = true
+http-body.workspace = true
+http-body-util.workspace = true
+httpdate.workspace = true
+kelson-error.workspace = true
+kelson-secret.workspace = true
+kelson-time.workspace = true
+reqwest = { workspace = true, features = ["form", "json", "query"] }
+rustls = { workspace = true, optional = true }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["macros", "rt", "sync", "time"] }
+tracing.workspace = true
+
+[dev-dependencies]
+h2.workspace = true
+kelson-fs.workspace = true
+kelson-time = { workspace = true, features = ["testkit"] }
+# The TLS tests supply their own provider even without the `tls` feature.
+rustls = { workspace = true, features = ["aws-lc-rs", "std", "tls12"] }
+tempfile.workspace = true
+tokio = { workspace = true, features = ["io-util", "net", "rt-multi-thread", "test-util", "time"] }
+tokio-rustls.workspace = true
+tracing-subscriber = { workspace = true, features = ["fmt"] }
+
+[[test]]
+name = "http_client"
+required-features = ["tls"]
+
+[[test]]
+name = "logs"
+required-features = ["tls"]
+
+[[test]]
+name = "tls"
+required-features = ["rustls"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[lints]
+workspace = true

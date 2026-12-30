@@ -1,0 +1,87 @@
+[package]
+name = "kelson-http"
+description = "Serve axum routes with health probes, request limits, safe error bodies and graceful shutdown."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["axum", "http", "middleware", "tower", "websocket"]
+categories = ["network-programming", "web-programming::http-server"]
+
+[features]
+default = ["compression", "opentelemetry"]
+compression = ["dep:tower-http"]
+opentelemetry = ["dep:opentelemetry", "dep:opentelemetry-http", "dep:opentelemetry_sdk"]
+# Enables `Http::texts` to translate application errors with `texts!`.
+i18n = ["kelson-i18n/texts"]
+# Adds WebSocket upgrades and re-exports `kelson-websocket`.
+websocket = ["dep:kelson-websocket", "kelson-websocket/axum"]
+
+[dependencies]
+# `tracing` lets axum log connections that it fails to accept.
+axum = { workspace = true, features = ["http1", "tokio", "matched-path", "tracing"] }
+futures-util.workspace = true
+getrandom.workspace = true
+http-body.workspace = true
+http-body-util.workspace = true
+hyper = { workspace = true, features = ["http1", "server"] }
+hyper-util = { workspace = true, features = ["http1", "server", "service", "tokio"] }
+kelson-auth.workspace = true
+kelson-error = { workspace = true, features = ["axum"] }
+kelson-i18n = { workspace = true, features = ["axum"] }
+kelson-lifecycle.workspace = true
+kelson-websocket = { workspace = true, optional = true }
+mime.workspace = true
+opentelemetry = { workspace = true, optional = true }
+opentelemetry-http = { workspace = true, optional = true }
+opentelemetry_sdk = { workspace = true, optional = true }
+pin-project-lite.workspace = true
+tokio = { workspace = true, features = ["macros", "rt", "time", "net", "sync"] }
+# `util` adds `ServiceExt` to the re-exported crate.
+tower = { workspace = true, features = ["util"] }
+tower-http = { workspace = true, optional = true, features = ["compression-gzip"] }
+tracing.workspace = true
+
+[dev-dependencies]
+axum = { workspace = true, features = ["form", "json", "query"] }
+kelson-error = { workspace = true, features = ["testkit"] }
+kelson-i18n = { workspace = true, features = ["texts"] }
+kelson-jsonrpc.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["io-util", "signal", "test-util"] }
+tokio-tungstenite = { workspace = true, features = ["handshake"] }
+tower-http = { workspace = true, features = ["cors", "limit"] }
+tracing-subscriber = { workspace = true, features = ["registry"] }
+
+[[example]]
+name = "rpc_ping"
+required-features = ["websocket"]
+
+[[test]]
+name = "global_renderer"
+required-features = ["i18n"]
+
+[[test]]
+name = "language"
+required-features = ["i18n"]
+
+[[test]]
+name = "rpc_ping"
+required-features = ["websocket"]
+
+[[test]]
+name = "unchecked"
+required-features = ["i18n"]
+
+[[test]]
+name = "websocket"
+required-features = ["websocket"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[lints]
+workspace = true

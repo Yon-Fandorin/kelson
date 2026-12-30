@@ -6,6 +6,7 @@ Rust libraries for building services. Each crate works on its own.
 
 | Crate | Use it for |
 | --- | --- |
+| [`kelson-http`](crates/http) | Serving axum routes |
 | [`kelson-error`](crates/error) | Errors with stable codes |
 | [`kelson-config`](crates/config) | Settings |
 | [`kelson-secret`](crates/secret) | Nonempty strings that hide their contents in `Debug` output |

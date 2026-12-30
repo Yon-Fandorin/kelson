@@ -4,6 +4,7 @@ members = [
   "crates/config",
   "crates/error",
   "crates/fs",
+  "crates/http",
   "crates/i18n",
   "crates/ipc",
   "crates/jsonrpc",
@@ -74,7 +75,10 @@ figment = { version = "0.11.0", default-features = false }
 fluent-bundle = "0.16.0"
 fluent-syntax = "0.12.0"
 futures-util = "0.3.34"
+getrandom = "0.4.4"
 http = "1.6.0"
+http-body = "1.1.0"
+http-body-util = "0.1.5"
 hyper = { version = "1.13.1", default-features = false }
 hyper-util = { version = "0.1.23", default-features = false }
 inventory = "0.3.29"
@@ -83,11 +87,26 @@ kelson-auth = { path = "crates/auth", version = "0.1.0" }
 kelson-error = { path = "crates/error", version = "=0.1.0" }
 kelson-i18n = { path = "crates/i18n", version = "=0.1.0", default-features = false }
 kelson-ipc = { path = "crates/ipc", version = "0.1.0" }
+kelson-jsonrpc = { path = "crates/jsonrpc", version = "0.1.0", default-features = false }
+kelson-lifecycle = { path = "crates/lifecycle", version = "0.1.0" }
 kelson-macros = { path = "crates/macros", version = "=0.1.0" }
 kelson-secret = { path = "crates/secret", version = "=0.1.0" }
 kelson-time = { path = "crates/time", version = "0.1.0" }
 kelson-websocket = { path = "crates/websocket", version = "=0.1.0" }
 libc = "0.2.192"
+mime = "0.3.18"
+opentelemetry = { version = "0.33.1", default-features = false, features = [
+  "trace",
+  "metrics",
+  "logs",
+] }
+opentelemetry-http = { version = "0.33.1", default-features = false }
+opentelemetry_sdk = { version = "0.33.1", default-features = false, features = [
+  "trace",
+  "metrics",
+  "logs",
+] }
+pin-project-lite = "0.2.19"
 proc-macro2 = "1.0.113"
 process-wrap = { version = "11.1.0", default-features = false }
 quote = "1.0.47"
@@ -115,6 +134,7 @@ tokio-util = { version = "0.7.20", default-features = false }
 toml = { version = "1.2.3", default-features = false, features = ["parse", "std"] }
 toml_parser = "1.1.7"
 tower = { version = "0.5.3", default-features = false }
+tower-http = { version = "0.7.1", default-features = false }
 tracing = { version = "0.1.45", default-features = false, features = ["std"] }
 tracing-subscriber = { version = "0.3.24", default-features = false }
 unic-langid = "0.9.6"

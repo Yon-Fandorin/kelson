@@ -1,0 +1,31 @@
+[package]
+name = "kelson-lifecycle"
+description = "Control when a service accepts work and how long it waits for tasks to finish."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["async", "lifecycle", "service", "shutdown", "tokio"]
+categories = ["asynchronous", "concurrency"]
+
+[features]
+# Adds `Signals`, which waits for SIGINT and SIGTERM on Unix and for Ctrl+C and Ctrl+Break
+# on Windows. It does not build for wasm.
+signal = ["tokio/signal"]
+
+[dependencies]
+kelson-time.workspace = true
+tokio = { workspace = true, features = ["macros", "rt", "sync"] }
+tokio-util = { workspace = true, features = ["rt"] }
+
+[dev-dependencies]
+kelson-time = { workspace = true, features = ["testkit"] }
+tokio = { workspace = true, features = ["test-util"] }
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[lints]
+workspace = true

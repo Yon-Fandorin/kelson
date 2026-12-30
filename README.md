@@ -9,6 +9,7 @@ Rust libraries for building services. Each crate works on its own.
 | [`kelson-error`](crates/error) | Errors with stable codes |
 | [`kelson-config`](crates/config) | Settings |
 | [`kelson-secret`](crates/secret) | Nonempty strings that hide their contents in `Debug` output |
+| [`kelson-lifecycle`](crates/lifecycle) | Graceful shutdown and concurrency limits |
 | [`kelson-jsonrpc`](crates/jsonrpc) | JSON-RPC messages and concurrent calls over NDJSON or WebSockets |
 | [`kelson-websocket`](crates/websocket) | WebSocket text and JSON messages on Tokio and in browsers |
 | [`kelson-ipc`](crates/ipc) | Standard I/O, child processes and same-user Unix sockets |

@@ -9,6 +9,7 @@ Rust libraries for building services. Each crate works on its own.
 | [`kelson-config`](crates/config) | Settings |
 | [`kelson-secret`](crates/secret) | Nonempty strings that hide their contents in `Debug` output |
 | [`kelson-auth`](crates/auth) | Checking local callers and browser origins |
+| [`kelson-fs`](crates/fs) | Atomic writes, private files and file locks |
 
 ## License
 

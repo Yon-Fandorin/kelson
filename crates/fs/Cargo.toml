@@ -1,0 +1,31 @@
+[package]
+name = "kelson-fs"
+description = "Atomic writes, private files, and file locks for services."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["filesystem", "atomic-write", "file-lock", "permissions", "acl"]
+categories = ["filesystem", "os"]
+
+[dependencies]
+tempfile.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+rustix = { workspace = true, features = ["fs", "process"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+exacl.workspace = true
+libc.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+winapi-util.workspace = true
+windows-permissions.workspace = true
+windows-sys.workspace = true
+
+[package.metadata.docs.rs]
+all-features = true
+
+[lints]
+workspace = true

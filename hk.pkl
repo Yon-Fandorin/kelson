@@ -32,7 +32,7 @@ local httpClientFeatures = new Step {
 // without `tls`.
 local websocketFeatures = new Step {
     glob = List("crates/websocket/**", "Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "hk.pkl")
-    check = ""
+    check = "cargo clippy -p kelson-websocket --target wasm32-unknown-unknown --lib --test web --locked --quiet -- -D warnings && cargo clippy -p kelson-websocket --target wasm32-unknown-unknown --features json --lib --test web --locked --quiet -- -D warnings && RUSTDOCFLAGS='-D warnings' cargo doc -p kelson-websocket --target wasm32-unknown-unknown --all-features --no-deps --locked --quiet && cargo test -p kelson-websocket --locked --quiet --no-default-features --test websocket connect::refuses_wss_before_connecting_without_tls_settings -- --exact && cargo clippy -p kelson-websocket --lib --no-default-features --features rustls --locked --quiet -- -D warnings && cargo clippy -p kelson-websocket --lib --no-default-features --features tls --locked --quiet -- -D warnings && cargo clippy -p kelson-websocket --all-targets --no-default-features --features rustls --locked --quiet -- -D warnings && cargo test -p kelson-websocket --locked --quiet --no-default-features --features rustls"
 }
 
 local docs = new Step {

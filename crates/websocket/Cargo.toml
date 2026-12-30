@@ -1,0 +1,74 @@
+[package]
+name = "kelson-websocket"
+description = "Exchange WebSocket text and JSON messages on Tokio and in browsers."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["websocket", "tokio", "axum", "wasm", "json"]
+categories = ["asynchronous", "network-programming", "wasm"]
+
+[features]
+default = []
+json = ["dep:serde", "dep:serde_json"]
+rustls = ["dep:rustls", "dep:tokio-rustls"]
+tls = ["rustls", "rustls/aws-lc-rs", "rustls/tls12", "dep:rustls-platform-verifier"]
+axum = ["dep:axum", "dep:hyper", "dep:hyper-util"]
+
+[dependencies]
+serde = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+thiserror.workspace = true
+
+[target.'cfg(not(all(target_arch = "wasm32", target_os = "unknown")))'.dependencies]
+axum = { workspace = true, optional = true, features = ["http1", "tokio"] }
+futures-util = { workspace = true, features = ["sink"] }
+hyper = { workspace = true, optional = true }
+hyper-util = { workspace = true, optional = true, features = ["tokio"] }
+kelson-auth.workspace = true
+rustls = { workspace = true, optional = true, features = ["std"] }
+rustls-platform-verifier = { workspace = true, optional = true }
+tokio = { workspace = true, features = ["net", "rt", "time"] }
+tokio-rustls = { workspace = true, optional = true }
+tokio-tungstenite = { workspace = true, features = ["handshake"] }
+tracing.workspace = true
+
+[target.'cfg(any(target_os = "linux", target_os = "android"))'.dependencies]
+socket2 = { workspace = true, features = ["all"] }
+
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
+web-sys = { workspace = true, features = ["Blob", "CloseEvent", "MessageEvent", "WebSocket"] }
+
+[target.'cfg(not(all(target_arch = "wasm32", target_os = "unknown")))'.dev-dependencies]
+# The provider of the TLS tests, which run without `tls` too.
+rustls = { workspace = true, features = ["aws-lc-rs", "std", "tls12"] }
+tokio = { workspace = true, features = ["io-util", "macros", "sync", "test-util"] }
+
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dev-dependencies]
+tokio = { workspace = true, features = ["macros"] }
+wasm-bindgen-test.workspace = true
+
+[[example]]
+name = "web_test_server"
+path = "tests/web/server.rs"
+
+[[test]]
+name = "axum"
+required-features = ["axum"]
+
+[[test]]
+name = "tls"
+required-features = ["rustls"]
+
+[[test]]
+name = "tls_provider"
+required-features = ["tls"]
+
+[package.metadata.docs.rs]
+all-features = true
+targets = ["x86_64-unknown-linux-gnu", "wasm32-unknown-unknown"]
+rustdoc-args = ["--cfg", "docsrs"]
+
+[lints]
+workspace = true

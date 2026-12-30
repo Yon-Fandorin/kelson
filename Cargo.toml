@@ -7,6 +7,7 @@ members = [
   "crates/i18n",
   "crates/macros",
   "crates/secret",
+  "crates/websocket",
 ]
 resolver = "3"
 
@@ -67,9 +68,13 @@ exacl = "0.13.0"
 figment = { version = "0.11.0", default-features = false }
 fluent-bundle = "0.16.0"
 fluent-syntax = "0.12.0"
+futures-util = "0.3.34"
 http = "1.6.0"
+hyper = { version = "1.13.1", default-features = false }
+hyper-util = { version = "0.1.23", default-features = false }
 inventory = "0.3.29"
 jsonschema = { version = "0.68.0", default-features = false }
+kelson-auth = { path = "crates/auth", version = "0.1.0" }
 kelson-i18n = { path = "crates/i18n", version = "=0.1.0", default-features = false }
 kelson-macros = { path = "crates/macros", version = "=0.1.0" }
 kelson-secret = { path = "crates/secret", version = "=0.1.0" }
@@ -77,12 +82,15 @@ libc = "0.2.192"
 proc-macro2 = "1.0.113"
 quote = "1.0.47"
 rustix = "1.1.7"
+rustls = { version = "0.23.49", default-features = false }
+rustls-platform-verifier = "0.7.1"
 schemars = "1.2.3"
 secrecy = "0.10.3"
 serde = { version = "1.0.230", features = ["derive"] }
 serde-saphyr = { version = "3.2.0", default-features = false, features = ["deserialize"] }
 serde_json = "1.0.157"
 serde_path_to_error = "0.1.20"
+socket2 = "0.6.7"
 sqlx = { version = "0.9.1", default-features = false }
 subtle = { version = "2.6.1", default-features = false }
 syn = { version = "3.0.12", features = ["full"] }
@@ -90,6 +98,8 @@ sys-locale = "0.3.2"
 tempfile = "3.27.0"
 thiserror = "2.0.27"
 tokio = { version = "1.55.1", default-features = false }
+tokio-rustls = { version = "0.26.6", default-features = false }
+tokio-tungstenite = { version = "0.30.0", default-features = false }
 toml = { version = "1.2.3", default-features = false, features = ["parse", "std"] }
 toml_parser = "1.1.7"
 tower = { version = "0.5.3", default-features = false }
@@ -97,6 +107,8 @@ tracing = { version = "0.1.45", default-features = false, features = ["std"] }
 unic-langid = "0.9.6"
 utoipa = "6.0.0"
 validator = { version = "0.21.0", default-features = false }
+wasm-bindgen-test = "0.3.81"
+web-sys = "0.3.108"
 winapi-util = "0.1.11"
 windows-permissions = "0.2.4"
 windows-sys = { version = "0.101.0", features = ["Win32_Storage_FileSystem"] }

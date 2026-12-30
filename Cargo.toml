@@ -13,6 +13,7 @@ members = [
   "crates/lifecycle",
   "crates/macros",
   "crates/secret",
+  "crates/telemetry",
   "crates/time",
   "crates/websocket",
 ]
@@ -70,6 +71,7 @@ private_intra_doc_links = "deny"
 missing_crate_level_docs = "warn"
 
 [workspace.dependencies]
+async-trait = "0.1.95"
 axum = { version = "0.8.9", default-features = false }
 backon = { version = "1.7.1", default-features = false, features = ["std"] }
 base64 = "0.23.1"
@@ -92,6 +94,7 @@ jsonschema = { version = "0.68.0", default-features = false }
 kelson-auth = { path = "crates/auth", version = "0.1.0" }
 kelson-error = { path = "crates/error", version = "=0.1.0" }
 kelson-fs = { path = "crates/fs", version = "0.1.0" }
+kelson-http = { path = "crates/http", version = "0.1.0" }
 kelson-i18n = { path = "crates/i18n", version = "=0.1.0", default-features = false }
 kelson-ipc = { path = "crates/ipc", version = "0.1.0" }
 kelson-jsonrpc = { path = "crates/jsonrpc", version = "0.1.0", default-features = false }
@@ -107,7 +110,20 @@ opentelemetry = { version = "0.33.1", default-features = false, features = [
   "metrics",
   "logs",
 ] }
+opentelemetry-appender-tracing = { version = "0.33.1", default-features = false }
 opentelemetry-http = { version = "0.33.1", default-features = false }
+opentelemetry-otlp = { version = "0.33.1", default-features = false, features = [
+  "trace",
+  "metrics",
+  "logs",
+  "http-proto",
+] }
+opentelemetry-proto = { version = "0.33.1", default-features = false, features = [
+  "trace",
+  "metrics",
+  "logs",
+  "gen-tonic-messages",
+] }
 opentelemetry_sdk = { version = "0.33.1", default-features = false, features = [
   "trace",
   "metrics",
@@ -116,6 +132,7 @@ opentelemetry_sdk = { version = "0.33.1", default-features = false, features = [
 pin-project-lite = "0.2.19"
 proc-macro2 = "1.0.113"
 process-wrap = { version = "11.1.0", default-features = false }
+prost = "0.14.6"
 quote = "1.0.47"
 reqwest = { version = "0.13.6", default-features = false }
 rustix = "1.1.7"
@@ -142,9 +159,13 @@ tokio-tungstenite = { version = "0.30.0", default-features = false }
 tokio-util = { version = "0.7.20", default-features = false }
 toml = { version = "1.2.3", default-features = false, features = ["parse", "std"] }
 toml_parser = "1.1.7"
+tonic = { version = "0.14.11", default-features = false }
 tower = { version = "0.5.3", default-features = false }
 tower-http = { version = "0.7.1", default-features = false }
 tracing = { version = "0.1.45", default-features = false, features = ["std"] }
+tracing-core = { version = "0.1.37", default-features = false }
+tracing-log = "0.2.0"
+tracing-opentelemetry = { version = "0.34.0", default-features = false }
 tracing-subscriber = { version = "0.3.24", default-features = false }
 unic-langid = "0.9.6"
 utoipa = "6.0.0"

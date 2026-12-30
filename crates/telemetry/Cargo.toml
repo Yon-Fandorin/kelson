@@ -1,0 +1,74 @@
+[package]
+name = "kelson-telemetry"
+description = "Tracing output with runtime log levels and optional OTLP export."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["logging", "opentelemetry", "otlp", "service", "tracing"]
+categories = ["development-tools::debugging"]
+
+[features]
+otlp = [
+  "dep:async-trait",
+  "dep:opentelemetry",
+  "dep:opentelemetry-appender-tracing",
+  "dep:opentelemetry-http",
+  "dep:opentelemetry-otlp",
+  "dep:opentelemetry_sdk",
+  "dep:reqwest",
+  "dep:tracing-opentelemetry",
+]
+# OTLP over gRPC, which needs tonic and a Tokio runtime for its connections.
+otlp-grpc = [
+  "otlp",
+  "dep:hyper-util",
+  "dep:rustls",
+  "dep:rustls-platform-verifier",
+  "dep:tokio",
+  "dep:tonic",
+  "opentelemetry-otlp/grpc-tonic",
+]
+
+[dependencies]
+async-trait = { workspace = true, optional = true }
+hyper-util = { workspace = true, optional = true, features = ["client-legacy", "tokio"] }
+opentelemetry = { workspace = true, optional = true }
+opentelemetry-appender-tracing = { workspace = true, optional = true }
+opentelemetry-http = { workspace = true, optional = true }
+opentelemetry-otlp = { workspace = true, optional = true }
+opentelemetry_sdk = { workspace = true, optional = true }
+reqwest = { workspace = true, optional = true, features = ["blocking", "rustls"] }
+rustls = { workspace = true, optional = true, features = ["aws-lc-rs", "std"] }
+rustls-platform-verifier = { workspace = true, optional = true }
+tokio = { workspace = true, optional = true, features = ["net", "rt-multi-thread", "time"] }
+tonic = { workspace = true, optional = true, features = ["channel", "tls-aws-lc"] }
+tracing.workspace = true
+tracing-core.workspace = true
+tracing-log.workspace = true
+tracing-opentelemetry = { workspace = true, optional = true }
+# The pretty formatter requires ansi even when color output is disabled.
+tracing-subscriber = { workspace = true, features = ["ansi", "fmt", "json"] }
+
+[dev-dependencies]
+kelson-error = { workspace = true, features = ["axum"] }
+kelson-http.workspace = true
+opentelemetry-proto = { workspace = true, features = ["gen-tonic"] }
+prost.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["net", "rt", "rt-multi-thread", "time"] }
+tonic = { workspace = true, features = ["router", "transport"] }
+tower = { workspace = true, features = ["util"] }
+
+[[test]]
+name = "otlp"
+required-features = ["otlp"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[lints]
+workspace = true

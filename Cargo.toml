@@ -3,6 +3,7 @@ members = [
   "crates/auth",
   "crates/config",
   "crates/error",
+  "crates/format",
   "crates/fs",
   "crates/http",
   "crates/http-client",

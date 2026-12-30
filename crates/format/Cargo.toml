@@ -1,0 +1,33 @@
+[package]
+name = "kelson-format"
+description = "Read and write JSON, TOML and YAML with Serde. Choose the format by file extension."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["serde", "json", "toml", "yaml"]
+categories = ["encoding"]
+
+[features]
+default = ["json", "toml", "yaml"]
+json = ["dep:serde_json"]
+toml = ["dep:toml"]
+yaml = ["dep:serde-saphyr"]
+
+[dependencies]
+serde.workspace = true
+serde-saphyr = { workspace = true, optional = true, features = ["serialize"] }
+serde_json = { workspace = true, optional = true, features = ["float_roundtrip"] }
+toml = { workspace = true, optional = true, features = ["serde", "display"] }
+
+[[test]]
+name = "yaml"
+required-features = ["yaml"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[lints]
+workspace = true

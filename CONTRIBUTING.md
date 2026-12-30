@@ -1,73 +1,68 @@
-# Contributing to kelson
+# Contributing to Kelson
 
-## Local checks
+## Before you start
 
-The hk hooks in `hk.pkl` run the following checks locally.
+- To report a bug or suggest a feature,
+  [open an issue](https://github.com/Yon-Fandorin/kelson/issues/new/choose).
+- Report a security problem privately, as [SECURITY.md](SECURITY.md) describes.
+- Send a small fix as a pull request right away. For a new feature or a change to the
+  public API, open an issue first so that we can agree on the shape.
 
-| Hook | Checks |
-| --- | --- |
-| `pre-commit` | nightly rustfmt, Clippy with warnings denied, taplo (TOML format), typos (spelling) |
-| `pre-push` | the above, plus tests, builds and tests of both templates, rustdoc with warnings denied, and cargo-deny checks for licenses, bans, and sources |
+## Set up
 
-The hooks need [hk](https://hk.jdx.dev), [taplo](https://taplo.tamasfe.dev),
-[typos](https://github.com/crate-ci/typos), and
-[cargo-deny](https://embarkstudios.github.io/cargo-deny/) on `PATH`.
-Install cargo-deny with `cargo install --locked cargo-deny --version 0.22.3` and the
-formatter with `rustup toolchain install nightly-2026-11-19 --component rustfmt`.
-Install the hooks once per clone with `hk install`. Run all hook checks with
-`hk check --all` and apply formatting with `hk fix --all`.
-
-The cargo-deny step reads every target's dependencies without network access, and a
-normal build downloads only the host's. Run `cargo fetch --locked` after cloning and
-whenever `Cargo.lock` changes to cache dependencies for all targets. Before working
-offline, also run `hk check --all` once to cache the hk configuration. Both `hk check` and
-`pre-push` check licenses, bans, and sources across all workspace features when
-dependencies or policy change. Run `cargo deny --frozen check licenses bans sources`
-to see the full dependency paths without accessing the network or changing `Cargo.lock`.
-
-Run `cargo deny --locked check advisories` separately while online to update the
-RustSec database and check for advisories. The hooks do not need this database.
-
-The hooks lint the browser libraries and tests for `kelson-websocket` and
-`kelson-jsonrpc`. Run the [WebSocket tests](crates/websocket/tests/web/main.rs)
-and [JSON-RPC tests](crates/jsonrpc/tests/web/main.rs) in a browser with a
-WebDriver. Run the `web_test_server` example for `kelson-websocket` and
-`jsonrpc_web_test_server` for `kelson-jsonrpc`. Stop one server before
-starting the other because they use the same port. Enable `json` for the
-WebSocket JSON tests and `websocket` for the JSON-RPC browser tests.
-
-On Linux, run the ignored `kelson-ipc` test with `jq`, Docker and a local
-`postgres:18.6` image to check that both ends reject a peer with a different
-UID. The container runs the test as root so it can start a child as UID 65534.
+Install [rustup](https://rustup.rs) and a C compiler, then clone the repository. Cargo
+installs the pinned Rust version on first use. The checks also need
+[hk](https://hk.jdx.dev), [taplo](https://taplo.tamasfe.dev),
+[typos](https://github.com/crate-ci/typos),
+[cargo-deny](https://embarkstudios.github.io/cargo-deny/) and a nightly formatter.
 
 ```sh
-uds=$(cargo test --locked -p kelson-ipc --test uds --no-run --message-format=json |
-    jq -r 'select(.target.name == "uds" and .executable) | .executable')
-docker run --rm --pull=never --network=none --read-only --tmpfs /tmp \
-    --cap-drop=ALL --cap-add=SETUID -v "$uds:/uds:ro" --entrypoint /uds postgres:18.6 \
-    --ignored --exact both_ends_reject_a_different_uid_and_the_listener_accepts_again
+cargo install --locked hk taplo-cli typos-cli cargo-deny@0.22.3
+rustup toolchain install nightly-2026-11-19 --component rustfmt
+cargo fetch --locked
+hk install
 ```
 
-For changes to `kelson-message`, run `./check-postgres.sh` before opening a PR.
-Use a local `postgres:18.6` Docker image or set `KELSON_POSTGRES_URL` to a superuser URL
-on an isolated PostgreSQL 16+ test server.
+`hk install` adds the Git hooks to your clone. Run `cargo fetch --locked` again when
+`Cargo.lock` changes, because some checks work offline.
 
-## Templates
+## Make a change
 
-The manifests under `templates/` are named `Cargo.toml.liquid`. Cargo reads every
-`Cargo.toml` of a Git dependency and would print an error for the placeholder in the package
-name in each application that depends on kelson that way. cargo-generate drops the
-`.liquid` suffix.
+1. Create a branch from `main`. In this repository its name starts with a commit type,
+   such as `feat/` or `fix/`.
+2. Put the change in the crate that owns the feature. The `kelson` crate only connects
+   the other crates, and they never depend on it.
+3. Add a test for the new behavior, and update the guide or README that describes it.
+4. If behavior changes, add a line to [CHANGELOG.md](CHANGELOG.md). For a breaking
+   change, include migration steps.
+5. Run `hk check --all`.
+6. Open a pull request. It becomes one commit on `main`, so give it a title in the
+   [Conventional Commits](https://www.conventionalcommits.org) form, such as
+   `fix(config): report the line of a missing key`.
 
-Run `hk check --all --step templates` to check formatting, build all targets with
-warnings denied and run tests with all features enabled for both `local-app` and
-`service`. The step copies each template and the workspace `Cargo.lock` to a
-temporary directory. It adds a `[patch.crates-io]` section to each copy so Cargo
-builds the crates in this checkout offline. The check does not require cargo-generate.
+Write code comments and documentation in English, in complete sentences.
+
+## Checks
+
+| Command | What it does |
+| --- | --- |
+| `cargo test -p kelson-config --all-features` | Tests one crate while you work |
+| `hk fix --all` | Formats Rust and TOML files |
+| `hk check --all` | Runs everything that the hooks run |
+
+The `pre-commit` hook checks formatting, spelling and Clippy lints. The `pre-push` hook
+adds the tests, both templates, the documentation, and the licenses and sources of
+dependencies.
+
+When the dependency check fails, `cargo deny --frozen check licenses bans sources` shows
+where each dependency comes from. Security advisories are a separate check because they
+need network access: `cargo deny --locked check advisories`.
+
+Some changes need [more checks](#checks-for-specific-parts).
 
 ## Public API
 
-kelson crates are published libraries, so public API changes follow these rules.
+Follow these rules when you add or change a public item.
 
 - Mark a public enum `#[non_exhaustive]` when new variants may be added later, and a
   public struct with public fields when new fields may be added later. Leave a type
@@ -95,5 +90,48 @@ The following changes break compatibility.
   with an earlier release.
 - Raising `rust-version`.
 
-If a PR changes behavior, add a line to [CHANGELOG.md](CHANGELOG.md). For a breaking
-change, include migration instructions in the entry.
+## Checks for specific parts
+
+Run these when you change the part they cover. Only the template check is part of `hk check --all`.
+
+### `kelson-message`
+
+Run `./check-postgres.sh`. It needs Docker with a local `postgres:18.6` image. To use
+your own server instead, set `KELSON_POSTGRES_URL` to a superuser URL on an isolated
+PostgreSQL 16+ test server.
+
+### `kelson-websocket` and `kelson-jsonrpc`
+
+The browser tests need a WebDriver. The commands are at the top of the
+[WebSocket tests](crates/websocket/tests/web/main.rs) and the
+[JSON-RPC tests](crates/jsonrpc/tests/web/main.rs). Both test servers use the same port,
+so stop one before you start the other.
+
+### `kelson-ipc`
+
+On Linux, one ignored test checks that both ends reject a peer with a different UID. It
+needs `jq`, Docker and a local `postgres:18.6` image. The container runs the test as root
+so that it can start a child as UID 65534.
+
+```sh
+uds=$(cargo test --locked -p kelson-ipc --test uds --no-run --message-format=json |
+    jq -r 'select(.target.name == "uds" and .executable) | .executable')
+docker run --rm --pull=never --network=none --read-only --tmpfs /tmp \
+    --cap-drop=ALL --cap-add=SETUID -v "$uds:/uds:ro" --entrypoint /uds postgres:18.6 \
+    --ignored --exact both_ends_reject_a_different_uid_and_the_listener_accepts_again
+```
+
+### Templates
+
+Run `hk check --all --step templates` to check only the templates. It builds and tests
+both templates against the crates in your clone and does not need cargo-generate.
+
+The manifests are named `Cargo.toml.liquid` because Cargo reads every `Cargo.toml` of a
+Git dependency and would report the placeholder in the package name as an error.
+cargo-generate drops the `.liquid` suffix.
+
+## License
+
+Unless you state otherwise, any contribution you submit for inclusion in Kelson is
+licensed under both the [Apache License, Version 2.0](LICENSE-APACHE) and the
+[MIT license](LICENSE-MIT), without any additional terms.

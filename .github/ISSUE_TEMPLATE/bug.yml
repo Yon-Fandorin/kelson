@@ -1,0 +1,35 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not report a security problem here. Follow [SECURITY.md](https://github.com/Yon-Fandorin/kelson/blob/main/SECURITY.md) instead.
+  - type: input
+    id: version
+    attributes:
+      label: Crate and version
+      placeholder: kelson-http-client 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system and Rust version
+      placeholder: macOS 15, rustc 1.101.0
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include the error message or log. Remove tokens and passwords first.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: How to reproduce it
+      description: The smallest code that shows the problem, with the Cargo features you enable.
+    validations:
+      required: true

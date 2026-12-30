@@ -10,6 +10,7 @@ members = [
   "crates/i18n",
   "crates/ipc",
   "crates/jsonrpc",
+  "crates/kelson",
   "crates/lifecycle",
   "crates/macros",
   "crates/message",
@@ -96,6 +97,8 @@ inventory = "0.3.29"
 iri-string = { version = "0.7.17", default-features = false }
 jsonschema = { version = "0.68.0", default-features = false }
 kelson-auth = { path = "crates/auth", version = "0.1.0" }
+# A `=` version is of a crate whose hidden items other crates or generated code use.
+kelson-config = { path = "crates/config", version = "=0.1.0" }
 kelson-error = { path = "crates/error", version = "=0.1.0" }
 kelson-fs = { path = "crates/fs", version = "0.1.0" }
 kelson-http = { path = "crates/http", version = "0.1.0" }
@@ -105,6 +108,7 @@ kelson-jsonrpc = { path = "crates/jsonrpc", version = "0.1.0", default-features 
 kelson-lifecycle = { path = "crates/lifecycle", version = "0.1.0" }
 kelson-macros = { path = "crates/macros", version = "=0.1.0" }
 kelson-secret = { path = "crates/secret", version = "=0.1.0" }
+kelson-telemetry = { path = "crates/telemetry", version = "=0.1.0" }
 kelson-time = { path = "crates/time", version = "0.1.0" }
 kelson-websocket = { path = "crates/websocket", version = "=0.1.0" }
 libc = "0.2.192"

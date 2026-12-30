@@ -1,0 +1,53 @@
+[package]
+name = "kelson"
+description = "A Rust service kit: settings, logging and graceful shutdown, built from standalone crates."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["framework", "graceful-shutdown", "service", "settings", "tokio"]
+categories = ["asynchronous"]
+
+[features]
+http = ["dep:kelson-http"]
+websocket = ["http", "kelson-http/websocket"]
+# Adds `kelson::i18n` with `texts!`, `t!` and `t_parts!`, and `Http::texts` when `http` is enabled.
+i18n = ["dep:kelson-i18n", "kelson-i18n/texts", "kelson-http?/i18n"]
+otlp = ["kelson-telemetry/otlp"]
+otlp-grpc = ["otlp", "kelson-telemetry/otlp-grpc"]
+# Reads settings files in YAML.
+yaml = ["kelson-config/yaml"]
+# Reads settings files in JSON.
+json = ["kelson-config/json"]
+
+[dependencies]
+kelson-config.workspace = true
+kelson-http = { workspace = true, optional = true }
+kelson-i18n = { workspace = true, optional = true }
+kelson-lifecycle = { workspace = true, features = ["signal"] }
+kelson-telemetry.workspace = true
+scopeguard.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["macros", "rt", "sync", "time"] }
+tracing.workspace = true
+
+[dev-dependencies]
+kelson-error.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["signal", "test-util"] }
+
+[target.'cfg(unix)'.dev-dependencies]
+rustix = { workspace = true, features = ["fs", "process"] }
+
+[[example]]
+name = "prepared_listener"
+required-features = ["http"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[lints]
+workspace = true

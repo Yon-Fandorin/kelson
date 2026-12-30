@@ -1605,6 +1605,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "kelson"
+version = "0.1.0"
+dependencies = [
+ "kelson-config",
+ "kelson-error",
+ "kelson-http",
+ "kelson-i18n",
+ "kelson-lifecycle",
+ "kelson-telemetry",
+ "rustix",
+ "scopeguard",
+ "serde",
+ "tempfile",
+ "thiserror",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
 name = "kelson-auth"
 version = "0.1.0"
 dependencies = [

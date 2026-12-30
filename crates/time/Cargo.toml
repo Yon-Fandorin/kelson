@@ -1,0 +1,31 @@
+[package]
+name = "kelson-time"
+description = "A clock for deadlines and wall time in async Rust services."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["clock", "time", "deadline", "async", "testing"]
+categories = ["asynchronous", "date-and-time"]
+
+[features]
+# `testkit::FakeClock` lets tests advance time without waiting.
+testkit = ["tokio/sync"]
+
+[dependencies]
+tokio = { workspace = true, features = ["time"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt", "test-util"] }
+
+[[test]]
+name = "fake_clock"
+required-features = ["testkit"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[lints]
+workspace = true

@@ -15,6 +15,7 @@ Rust libraries for building services. Each crate works on its own.
 | [`kelson-auth`](crates/auth) | Checking local callers and browser origins |
 | [`kelson-i18n`](crates/i18n) | Translations |
 | [`kelson-fs`](crates/fs) | Atomic writes, private files and file locks |
+| [`kelson-time`](crates/time) | Deadlines and a fake clock for tests |
 
 ## License
 

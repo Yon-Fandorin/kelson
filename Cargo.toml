@@ -9,6 +9,7 @@ members = [
   "crates/jsonrpc",
   "crates/macros",
   "crates/secret",
+  "crates/time",
   "crates/websocket",
 ]
 resolver = "3"

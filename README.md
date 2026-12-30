@@ -10,6 +10,7 @@ Rust libraries for building services. Each crate works on its own.
 | [`kelson-config`](crates/config) | Settings |
 | [`kelson-secret`](crates/secret) | Nonempty strings that hide their contents in `Debug` output |
 | [`kelson-websocket`](crates/websocket) | WebSocket text and JSON messages on Tokio and in browsers |
+| [`kelson-ipc`](crates/ipc) | Standard I/O, child processes and same-user Unix sockets |
 | [`kelson-auth`](crates/auth) | Checking local callers and browser origins |
 | [`kelson-i18n`](crates/i18n) | Translations |
 | [`kelson-fs`](crates/fs) | Atomic writes, private files and file locks |

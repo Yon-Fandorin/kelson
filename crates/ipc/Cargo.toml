@@ -1,0 +1,53 @@
+[package]
+name = "kelson-ipc"
+description = "Exchange bytes over standard I/O, supervised child processes and same-user Unix sockets."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["ipc", "process", "stdio", "tokio", "unix-socket"]
+categories = ["asynchronous", "os"]
+
+[target.'cfg(not(all(target_arch = "wasm32", target_os = "unknown")))'.dependencies]
+scopeguard.workspace = true
+tokio = { workspace = true, features = [
+  "io-std",
+  "io-util",
+  "macros",
+  "process",
+  "rt",
+  "sync",
+  "time",
+] }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { workspace = true, features = ["process"] }
+
+[target.'cfg(any(target_os = "linux", target_os = "macos"))'.dependencies]
+kelson-auth.workspace = true
+tokio = { workspace = true, features = ["net"] }
+
+[target.'cfg(windows)'.dependencies]
+process-wrap = { workspace = true, features = [
+  "creation-flags",
+  "job-object",
+  "kill-on-drop",
+  "tokio1",
+] }
+windows-sys = { workspace = true, features = ["Win32_System_Threading"] }
+
+[target.'cfg(not(all(target_arch = "wasm32", target_os = "unknown")))'.dev-dependencies]
+tempfile.workspace = true
+tokio = { workspace = true, features = ["signal", "test-util"] }
+
+[[test]]
+name = "stdio_exit"
+harness = false
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[lints]
+workspace = true

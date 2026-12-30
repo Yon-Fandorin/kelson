@@ -12,7 +12,7 @@ local format = new Step {
 
 local lint = new Step {
     glob = List("**/*.rs", "**/Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "clippy.toml")
-    check = "cargo clippy --workspace --all-targets --locked --quiet -- -D warnings && cargo clippy --workspace --all-targets --all-features --locked --quiet -- -D warnings && cargo clippy -p kelson-error --all-targets --no-default-features --locked --quiet -- -D warnings && cargo clippy -p kelson-error --test arbitrary_precision --features serde_json/arbitrary_precision --locked --quiet -- -D warnings && cargo clippy -p kelson-i18n --all-targets --no-default-features --locked --quiet -- -D warnings && cargo clippy -p kelson-macros --locked --quiet -- -D warnings"
+    check = "cargo clippy --workspace --all-targets --locked --quiet -- -D warnings && cargo clippy --workspace --all-targets --all-features --locked --quiet -- -D warnings && cargo clippy -p kelson-error --all-targets --no-default-features --locked --quiet -- -D warnings && cargo clippy -p kelson-error --test arbitrary_precision --features serde_json/arbitrary_precision --locked --quiet -- -D warnings && cargo clippy -p kelson-i18n --all-targets --no-default-features --locked --quiet -- -D warnings && cargo clippy -p kelson-macros --locked --quiet -- -D warnings && cargo clippy -p kelson-ipc --lib --locked --quiet -- -D warnings"
 }
 
 local test = new Step {

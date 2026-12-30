@@ -1,0 +1,47 @@
+[package]
+name = "kelson-config"
+description = "Load and validate application settings from environment variables and layered TOML, YAML or JSON files."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["config", "environment", "json", "toml", "yaml"]
+categories = ["config"]
+
+[features]
+json = ["dep:serde_json", "serde_json/raw_value"]
+schema = ["dep:schemars", "dep:serde_json", "kelson-secret/schemars"]
+yaml = ["dep:serde-saphyr"]
+
+[dependencies]
+figment.workspace = true
+kelson-secret = { workspace = true, features = ["serde"] }
+schemars = { workspace = true, optional = true }
+serde.workspace = true
+serde-saphyr = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+toml.workspace = true
+toml_parser.workspace = true
+validator = { workspace = true, features = ["derive"] }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { workspace = true, features = ["fs"] }
+
+[target.'cfg(windows)'.dependencies]
+winapi-util.workspace = true
+
+[dev-dependencies]
+jsonschema.workspace = true
+# Turns the parser's `comments` feature on for the tests, as any other dependency of an
+# application could.
+serde-saphyr = { workspace = true, features = ["comments"] }
+serde_json.workspace = true
+tempfile.workspace = true
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[lints]
+workspace = true

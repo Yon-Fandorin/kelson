@@ -17,7 +17,7 @@ local lint = new Step {
 
 local test = new Step {
     glob = List("**/*.rs", "**/*.ftl", "**/Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "crates/*/README.md")
-    check = "cargo test --workspace --all-features --locked --quiet"
+    check = "cargo test --workspace --all-features --locked --quiet && cargo test -p kelson-config --locked --quiet && cargo test -p kelson-config --features schema,yaml,json,figment/preserve_order --test config --locked --quiet"
 }
 
 // Test the default HTTP version in isolation from other workspace dependencies.

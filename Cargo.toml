@@ -6,6 +6,7 @@ members = [
   "crates/fs",
   "crates/i18n",
   "crates/ipc",
+  "crates/jsonrpc",
   "crates/macros",
   "crates/secret",
   "crates/websocket",
@@ -65,6 +66,7 @@ missing_crate_level_docs = "warn"
 
 [workspace.dependencies]
 axum = { version = "0.8.9", default-features = false }
+backon = { version = "1.7.1", default-features = false, features = ["std"] }
 exacl = "0.13.0"
 figment = { version = "0.11.0", default-features = false }
 fluent-bundle = "0.16.0"
@@ -76,9 +78,12 @@ hyper-util = { version = "0.1.23", default-features = false }
 inventory = "0.3.29"
 jsonschema = { version = "0.68.0", default-features = false }
 kelson-auth = { path = "crates/auth", version = "0.1.0" }
+kelson-error = { path = "crates/error", version = "=0.1.0" }
 kelson-i18n = { path = "crates/i18n", version = "=0.1.0", default-features = false }
+kelson-ipc = { path = "crates/ipc", version = "0.1.0" }
 kelson-macros = { path = "crates/macros", version = "=0.1.0" }
 kelson-secret = { path = "crates/secret", version = "=0.1.0" }
+kelson-websocket = { path = "crates/websocket", version = "=0.1.0" }
 libc = "0.2.192"
 proc-macro2 = "1.0.113"
 process-wrap = { version = "11.1.0", default-features = false }
@@ -107,9 +112,11 @@ toml = { version = "1.2.3", default-features = false, features = ["parse", "std"
 toml_parser = "1.1.7"
 tower = { version = "0.5.3", default-features = false }
 tracing = { version = "0.1.45", default-features = false, features = ["std"] }
+tracing-subscriber = { version = "0.3.24", default-features = false }
 unic-langid = "0.9.6"
 utoipa = "6.0.0"
 validator = { version = "0.21.0", default-features = false }
+wasm-bindgen-futures = "0.4.81"
 wasm-bindgen-test = "0.3.81"
 web-sys = "0.3.108"
 winapi-util = "0.1.11"

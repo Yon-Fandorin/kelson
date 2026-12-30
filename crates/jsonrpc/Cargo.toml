@@ -1,0 +1,141 @@
+[package]
+name = "kelson-jsonrpc"
+description = "Exchange JSON-RPC 2.0 messages and make concurrent calls over byte streams and WebSockets."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["json-rpc", "ndjson", "rpc", "tokio", "websocket"]
+categories = ["asynchronous", "network-programming"]
+
+[features]
+default = ["io"]
+# Adds native connections over NDJSON streams.
+io = ["dep:tokio", "dep:tracing"]
+# Adds child processes, stdio and local Unix sockets on supported native targets.
+ipc = ["io", "dep:kelson-ipc"]
+# Enables connections over open WebSockets on native and browser targets.
+websocket = ["dep:kelson-websocket", "dep:tokio", "dep:tracing", "dep:wasm-bindgen-futures"]
+
+[dependencies]
+kelson-error.workspace = true
+kelson-websocket = { workspace = true, optional = true }
+serde.workspace = true
+# `raw_value` keeps params and results unparsed until the application names a type.
+serde_json = { workspace = true, features = ["raw_value"] }
+thiserror.workspace = true
+tracing = { workspace = true, optional = true }
+
+[target.'cfg(not(all(target_arch = "wasm32", target_os = "unknown")))'.dependencies]
+kelson-ipc = { workspace = true, optional = true }
+tokio = { workspace = true, optional = true, features = ["io-util", "macros", "rt", "sync"] }
+
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
+tokio = { workspace = true, optional = true, features = ["macros", "sync"] }
+wasm-bindgen-futures = { workspace = true, optional = true }
+
+[target.'cfg(not(all(target_arch = "wasm32", target_os = "unknown")))'.dev-dependencies]
+backon.workspace = true
+futures-util.workspace = true
+kelson-i18n = { workspace = true, features = ["texts"] }
+kelson-websocket = { workspace = true, features = ["axum"] }
+tempfile.workspace = true
+tokio = { workspace = true, features = [
+  "fs",
+  "io-std",
+  "macros",
+  "net",
+  "process",
+  "signal",
+  "test-util",
+  "time",
+] }
+# The browser tests need a server that can send frames the codec rejects.
+tokio-tungstenite = { workspace = true, features = ["handshake"] }
+tracing-subscriber = { workspace = true, features = ["fmt"] }
+
+[target.'cfg(unix)'.dev-dependencies]
+rustix = { workspace = true, features = ["process"] }
+
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dev-dependencies]
+wasm-bindgen-test.workspace = true
+web-sys.workspace = true
+
+[[example]]
+name = "reconnect"
+required-features = ["websocket"]
+
+[[example]]
+name = "jsonrpc_web_test_server"
+path = "tests/web/server.rs"
+required-features = ["websocket"]
+
+[[test]]
+name = "call_stream"
+required-features = ["io"]
+
+[[test]]
+name = "connection"
+required-features = ["io"]
+
+[[test]]
+name = "connection_axum"
+required-features = ["websocket"]
+
+[[test]]
+name = "connection_error"
+
+[[test]]
+name = "connection_stdio"
+harness = false
+required-features = ["ipc"]
+
+[[test]]
+name = "connection_uds"
+required-features = ["ipc"]
+
+[[test]]
+name = "connection_websocket"
+required-features = ["websocket"]
+
+[[test]]
+name = "inbound"
+required-features = ["io"]
+
+[[test]]
+name = "keep_alive"
+required-features = ["websocket"]
+
+[[test]]
+name = "ndjson"
+required-features = ["io"]
+
+[[test]]
+name = "reconnect"
+required-features = ["websocket"]
+
+[[test]]
+name = "stdio"
+harness = false
+required-features = ["ipc"]
+
+[[test]]
+name = "stdio_exit"
+harness = false
+required-features = ["ipc"]
+
+[[test]]
+name = "subscription"
+required-features = ["io"]
+
+[[test]]
+name = "web"
+required-features = ["websocket"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[lints]
+workspace = true

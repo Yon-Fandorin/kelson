@@ -1,0 +1,3 @@
+# The derive tests read this file in place of a package manifest.
+[package.metadata.kelson.errors]
+code-style = "SCREAMING_SNAKE_CASE"

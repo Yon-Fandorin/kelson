@@ -1,0 +1,5 @@
+# The plural table of `texts!` and the CLDR data list language codes, three of which read as
+# misspellings.
+[type.language-codes]
+extend-glob = ["plural.rs", "plurals.json"]
+extend-words = { fo = "fo", nd = "nd", seh = "seh" }

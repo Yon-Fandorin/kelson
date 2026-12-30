@@ -12,11 +12,11 @@ local format = new Step {
 
 local lint = new Step {
     glob = List("**/*.rs", "**/Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "clippy.toml")
-    check = "cargo clippy --workspace --all-targets --locked --quiet -- -D warnings && cargo clippy --workspace --all-targets --all-features --locked --quiet -- -D warnings"
+    check = "cargo clippy --workspace --all-targets --locked --quiet -- -D warnings && cargo clippy --workspace --all-targets --all-features --locked --quiet -- -D warnings && cargo clippy -p kelson-macros --locked --quiet -- -D warnings"
 }
 
 local test = new Step {
-    glob = List("**/*.rs", "**/*.ftl", "**/Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "crates/*/README.md")
+    glob = List("**/*.rs", "**/*.ftl", "**/Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "crates/*/README.md", "crates/macros/src/derive/tests/code_style.toml")
     check = "cargo test --workspace --all-features --locked --quiet && cargo test -p kelson-config --locked --quiet && cargo test -p kelson-config --features schema,yaml,json,figment/preserve_order --test config --locked --quiet"
 }
 

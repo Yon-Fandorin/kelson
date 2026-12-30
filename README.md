@@ -1,5 +1,8 @@
 # kelson
 
+[![crates.io](https://img.shields.io/crates/v/kelson.svg)](https://crates.io/crates/kelson)
+[![docs.rs](https://img.shields.io/docsrs/kelson)](https://docs.rs/kelson)
+
 Kelson is a set of Rust libraries for building services on Tokio and axum.
 `kelson::App` loads settings, starts logging and shuts down gracefully. Every
 library also works without it, so you can add only the ones you need.
@@ -109,13 +112,20 @@ See [all guides](docs/guides/README.md) for JSON-RPC, databases, telemetry and m
 | [`kelson-fs`](crates/fs) | Atomic writes, private files and file locks |
 | [`kelson-time`](crates/time) | Deadlines and a fake clock for tests |
 
-## Supported Rust versions
+`kelson-macros` holds the macros that other crates re-export, so you do not need to add
+it yourself. The API of each crate is on docs.rs, for example
+[docs.rs/kelson-http](https://docs.rs/kelson-http).
 
-Kelson requires Rust 1.101 or later.
+## Versions
+
+Kelson requires Rust 1.101 or later. All crates share one version. While it is `0.x`, a
+new minor version can break compatibility, and [CHANGELOG.md](CHANGELOG.md) describes how
+to migrate.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+Bug reports, ideas and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md)
+explains how to start. Report security problems as [SECURITY.md](SECURITY.md) describes.
 
 ## License
 

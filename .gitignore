@@ -3,7 +3,6 @@
 
 # Editor artifacts
 *.swp
-nvim.log
 
 # Secrets and local environment
 .env

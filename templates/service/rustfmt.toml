@@ -1,0 +1,2 @@
+# Use the same rustfmt defaults here and in the generated project.
+edition = "2024"

@@ -1,0 +1,3 @@
+# Generated projects format with default rustfmt; this file keeps the repository's
+# nightly options from applying to the template.
+edition = "2024"

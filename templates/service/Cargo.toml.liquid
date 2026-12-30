@@ -1,0 +1,22 @@
+[package]
+name = "{{project-name}}"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.101"
+publish = false
+
+[dependencies]
+kelson.features = ["http"]
+kelson.version = "0.1"
+kelson-error.version = "0.1"
+kelson-message.features = ["sqlite"]
+kelson-message.version = "0.1"
+serde = { version = "1.0.230", features = ["derive"] }
+tokio = { version = "1.55.1", features = ["macros", "net", "rt"] }
+tracing = "0.1.45"
+
+[dev-dependencies]
+kelson-error.features = ["testkit"]
+kelson-error.version = "0.1"
+kelson-time.features = ["testkit"]
+kelson-time.version = "0.1"

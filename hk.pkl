@@ -10,6 +10,14 @@ local format = new Step {
     fix = "cargo +nightly-2026-11-19 fmt --all"
 }
 
+// The default and all-features builds do not compile the code for OTLP without gRPC or for
+// JSON-RPC with just WebSocket or just IPC. They never turn on serde_json's arbitrary_precision,
+// so lint and test those combinations too. The JSON-RPC crate also builds for a browser, with and
+// without its `websocket` feature, so lint it for wasm32, its browser tests included. The tests also
+// run kelson-config without its features, for what it says about a YAML or JSON path, and
+// with Figment's `preserve_order`, which another dependency of an application can turn on.
+// kelson-macros is linted without its test targets, whose dev-dependency on kelson-i18n turns on
+// `i18n`. Lint the IPC and JSON-RPC libraries in isolation too, without test dependencies.
 local lint = new Step {
     glob = List("**/*.rs", "**/Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "clippy.toml")
     check = "cargo clippy --workspace --all-targets --locked --quiet -- -D warnings && cargo clippy --workspace --all-targets --all-features --locked --quiet -- -D warnings && cargo clippy -p kelson-error --all-targets --no-default-features --locked --quiet -- -D warnings && cargo clippy -p kelson-error --test arbitrary_precision --features serde_json/arbitrary_precision --locked --quiet -- -D warnings && cargo clippy -p kelson-i18n --all-targets --no-default-features --locked --quiet -- -D warnings && cargo clippy -p kelson-macros --locked --quiet -- -D warnings && cargo clippy -p kelson-ipc --lib --locked --quiet -- -D warnings && cargo clippy -p kelson-jsonrpc --all-targets --no-default-features --locked --quiet -- -D warnings && cargo clippy -p kelson-http --all-targets --no-default-features --locked --quiet -- -D warnings && cargo clippy -p kelson-telemetry -p kelson --all-targets --features kelson/otlp --locked --quiet -- -D warnings && cargo clippy -p kelson-jsonrpc --all-targets --no-default-features --features ipc --locked --quiet -- -D warnings && cargo clippy -p kelson-jsonrpc --all-targets --no-default-features --features websocket --locked --quiet -- -D warnings && cargo clippy -p kelson-jsonrpc --all-targets --features websocket --locked --quiet -- -D warnings && cargo clippy -p kelson-jsonrpc --locked --quiet -- -D warnings && cargo clippy -p kelson-jsonrpc --no-default-features --features websocket --locked --quiet -- -D warnings && cargo clippy -p kelson-jsonrpc --target wasm32-unknown-unknown --lib --locked --quiet -- -D warnings && cargo clippy -p kelson-jsonrpc --target wasm32-unknown-unknown --features websocket --lib --locked --quiet -- -D warnings && cargo clippy -p kelson-jsonrpc --target wasm32-unknown-unknown --no-default-features --features websocket --lib --test web --locked --quiet -- -D warnings"
@@ -39,6 +47,13 @@ local httpClientFeatures = new Step {
 local websocketFeatures = new Step {
     glob = List("crates/websocket/**", "Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "hk.pkl")
     check = "cargo clippy -p kelson-websocket --target wasm32-unknown-unknown --lib --test web --locked --quiet -- -D warnings && cargo clippy -p kelson-websocket --target wasm32-unknown-unknown --features json --lib --test web --locked --quiet -- -D warnings && RUSTDOCFLAGS='-D warnings' cargo doc -p kelson-websocket --target wasm32-unknown-unknown --all-features --no-deps --locked --quiet && cargo test -p kelson-websocket --locked --quiet --no-default-features --test websocket connect::refuses_wss_before_connecting_without_tls_settings -- --exact && cargo clippy -p kelson-websocket --lib --no-default-features --features rustls --locked --quiet -- -D warnings && cargo clippy -p kelson-websocket --lib --no-default-features --features tls --locked --quiet -- -D warnings && cargo clippy -p kelson-websocket --all-targets --no-default-features --features rustls --locked --quiet -- -D warnings && cargo test -p kelson-websocket --locked --quiet --no-default-features --features rustls"
+}
+
+local templates = new Step {
+    glob = List("templates/**", "crates/*/src/**", "crates/*/Cargo.toml", "Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "check-templates.sh", "hk.pkl")
+    check = "sh check-templates.sh"
+    // It builds in a directory of its own, so it would otherwise compile beside the tests.
+    depends = List("cargo-test")
 }
 
 local docs = new Step {
@@ -79,6 +94,7 @@ local allChecks = new Mapping<String, Step> {
     ["http-features"] = httpFeatures
     ["http-client-features"] = httpClientFeatures
     ["websocket-features"] = websocketFeatures
+    ["templates"] = templates
     ["cargo-doc"] = docs
     ["cargo-deny"] = deny
 }

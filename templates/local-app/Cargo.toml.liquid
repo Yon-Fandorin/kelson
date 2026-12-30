@@ -1,0 +1,19 @@
+[package]
+name = "{{project-name}}"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.101"
+publish = false
+
+[dependencies]
+kelson.version = "0.1"
+kelson-error.version = "0.1"
+kelson-jsonrpc.default-features = false
+kelson-jsonrpc.features = ["websocket"]
+kelson-jsonrpc.version = "0.1"
+tokio = { version = "1.55.1", features = ["macros", "net", "rt", "time"] }
+tracing = "0.1.45"
+
+[dev-dependencies]
+kelson-error.features = ["testkit"]
+kelson-error.version = "0.1"

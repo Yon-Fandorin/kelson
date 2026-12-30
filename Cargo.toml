@@ -1,24 +1,5 @@
 [workspace]
-members = [
-  "crates/auth",
-  "crates/config",
-  "crates/error",
-  "crates/format",
-  "crates/fs",
-  "crates/http",
-  "crates/http-client",
-  "crates/i18n",
-  "crates/ipc",
-  "crates/jsonrpc",
-  "crates/kelson",
-  "crates/lifecycle",
-  "crates/macros",
-  "crates/message",
-  "crates/secret",
-  "crates/telemetry",
-  "crates/time",
-  "crates/websocket",
-]
+members = ["crates/*"]
 resolver = "3"
 
 [workspace.package]

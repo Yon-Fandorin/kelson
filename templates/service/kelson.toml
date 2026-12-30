@@ -1,0 +1,6 @@
+[listen]
+http = "127.0.0.1:8080"
+
+[journal]
+# Keep this directory across restarts.
+dir = "state"
